@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>mellon probe</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #101418; color: #e8edf2; font: 27px/1.2 sans-serif; }
+      body { box-sizing: border-box; padding: 32px 48px; display: flex; flex-direction: column; }
+      h1 { margin: 0 0 16px; font-size: 36px; }
+      #results { flex: 1; columns: 2; column-gap: 40px; column-fill: auto; min-height: 0; }
+      .row { break-inside: avoid; display: flex; gap: 14px; padding: 6px 0; border-bottom: 1px solid #2a323a; }
+      .mark { width: 62px; font-weight: bold; flex: none; }
+      .ok .mark { color: #5fd38a; } .no .mark { color: #ff8b7a; } .info .mark { color: #8fb7ff; } .wait .mark { color: #9aa4ae; }
+      .name { width: 300px; flex: none; color: #b7c1cb; }
+      .value { overflow-wrap: anywhere; }
+      #keys { margin-top: 12px; font-size: 26px; color: #ffd479; }
+    </style>
+  </head>
+  <body>
+    <h1 id="title">mellon probe: running…</h1>
+    <div id="results"></div>
+    <div id="keys">Press the arrow keys, OK and Back once each. Press Back twice in a row to close.</div>
+    <script src="app.js"></script>
+  </body>
+</html>

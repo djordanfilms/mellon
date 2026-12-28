@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problem that also happens on a computer or phone
+    url: https://github.com/OpenTubeX/OpenTubeX/issues
+    about: Report it to OpenTubeX, which mellon is built on.
+  - name: Security problem
+    url: https://github.com/djordanfilms/mellon/security/advisories/new
+    about: Report it privately.

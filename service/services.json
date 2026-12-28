@@ -1,0 +1,7 @@
+{
+  "id": "io.github.djordanfilms.mellon.service",
+  "description": "mellon service",
+  "services": [
+    { "name": "io.github.djordanfilms.mellon.service", "description": "mellon service" }
+  ]
+}

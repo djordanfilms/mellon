@@ -1,0 +1,53 @@
+name: Something does not work
+description: Report a problem with mellon on the TV
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out account names, your sync passphrase and IP addresses, also in photos.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Open Home
+        2. Press Down twice
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often does it happen?
+      options:
+        - Always
+        - Sometimes
+        - Only once
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: mellon version
+      placeholder: 0.1.9
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV model and webOS version
+      description: On the TV under Settings > Support > TV Information
+      placeholder: OLED55C2, webOS 26
+    validations:
+      required: true
+  - type: dropdown
+    id: elsewhere
+    attributes:
+      label: Does it also happen in OpenTubeX on a computer or phone?
+      options:
+        - "No"
+        - "Yes"
+        - I have not tried
+    validations:
+      required: true

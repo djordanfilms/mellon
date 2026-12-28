@@ -1,0 +1,13 @@
+{
+  "id": "io.github.djordanfilms.mellon",
+  "version": "0.1.9",
+  "vendor": "mellon",
+  "type": "web",
+  "main": "index.html",
+  "title": "mellon",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#101418",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true
+}

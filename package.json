@@ -1,0 +1,25 @@
+{
+  "name": "mellon",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "app:build": "node tools/build-app.mjs",
+    "app:package": "npm run app:build && npx --yes --package @webos-tools/cli@3.2.6 -- ares-package --no-minify --outdir dist dist/mellon/app dist/mellon/service",
+    "probe:build": "node tools/tv-probe/build.mjs",
+    "probe:package": "npm run probe:build && npx --yes --package @webos-tools/cli@3.2.6 -- ares-package --no-minify --outdir dist dist/tv-probe/app dist/tv-probe/service",
+    "probe:test": "npm run probe:build && node --test tools/tv-probe/test/*.test.mjs",
+    "test": "node --test app/test/*.test.mjs service/test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "upstream:install": "cd upstream && npx --yes pnpm@12.15.0 install --frozen-lockfile --ignore-scripts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "typescript": "7.1.2"
+  }
+}

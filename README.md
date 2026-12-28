@@ -7,7 +7,7 @@ mellon ports [OpenTubeX](https://github.com/OpenTubeX/OpenTubeX) to LG webOS. Op
 > [!NOTE]
 > mellon is unofficial. It is not affiliated with YouTube, OpenTubeX or LG. Please report problems with mellon [here](https://github.com/djordanfilms/mellon/issues), not to OpenTubeX.
 
-**Status: early test phase.** It works on the one TV it has been tested on, an LG C2 with webOS 26. Other models and versions are untested, and older versions of webOS probably do not work, because their web engine is too old. There is no ready-made package yet, so you have to build it yourself.
+**Status: early test phase.** It works on the one TV it has been tested on, an LG C2 with webOS 26. Other models and versions are untested, and older versions of webOS probably do not work, because their web engine is too old.
 
 ## What it can do
 
@@ -20,37 +20,43 @@ Downloads, YouTube login and comments are not planned.
 
 ## Install
 
-You need a computer with [Node.js](https://nodejs.org) 22 or newer, and a TV in LG's [Developer Mode](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app). That needs a free LG developer account.
+You need a computer with [Node.js](https://nodejs.org) 22 or newer in the same network, and a TV in LG's [Developer Mode](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app). That needs a free LG developer account.
 
-1. Get the code:
-
-   ```bash
-   git clone --recurse-submodules https://github.com/djordanfilms/mellon.git
-   ```
+1. Download the `.ipk` file from [Releases](https://github.com/djordanfilms/mellon/releases), or [build it yourself](#build-it-yourself).
+2. [Connect the TV](tools/tv-probe/README.md#connect-the-tv-once). This is needed only once.
+3. Install the file. Replace `<file>` with its path.
 
    ```bash
-   cd mellon
+   npx --yes --package @webos-tools/cli@3.2.6 -- ares-install --device tv <file>
    ```
 
-2. Install what the build needs:
-
-   ```bash
-   npm ci
-   ```
-
-   ```bash
-   npm run upstream:install
-   ```
-
-3. Build the package. The result is `dist/io.github.djordanfilms.mellon_<version>_all.ipk`.
-
-   ```bash
-   npm run app:package
-   ```
-
-4. [Connect the TV and install the package](tools/tv-probe/README.md#install).
+mellon then appears among the TV's apps. To update, install the newer file the same way. The library and settings stay.
 
 Developer Mode runs out after a while. **Extend it in time in the Developer Mode app on the TV.** Otherwise the TV removes mellon, probably together with the library stored on it. Synced data stays on your other devices.
+
+## Build it yourself
+
+```bash
+git clone --recurse-submodules https://github.com/djordanfilms/mellon.git
+```
+
+```bash
+cd mellon
+```
+
+```bash
+npm ci
+```
+
+```bash
+npm run upstream:install
+```
+
+```bash
+npm run app:package
+```
+
+The result is `dist/io.github.djordanfilms.mellon_<version>_all.ipk`.
 
 ## Privacy
 

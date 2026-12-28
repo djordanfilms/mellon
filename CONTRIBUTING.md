@@ -19,7 +19,7 @@ Security problems go through [SECURITY.md](SECURITY.md), never into a public iss
 
 ## Set up and test
 
-The [README](README.md#install) shows how to install everything. Then:
+The [README](README.md#build-it-yourself) shows how to install everything. Then:
 
 | Command | What it does |
 | --- | --- |

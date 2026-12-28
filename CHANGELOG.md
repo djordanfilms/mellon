@@ -4,7 +4,7 @@ Changes that users notice. The format follows [Keep a Changelog](https://keepach
 
 ## 0.1.9
 
-First public version. There is no ready-made package yet.
+First public version, tested on one LG C2 with webOS 26.
 
 - OpenTubeX 0.39.1-beta on LG webOS TVs, with text that is readable from the sofa
 - Playback of YouTube videos on the TV itself, in up to 4K and HDR, without a server at home

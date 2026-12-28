@@ -28,7 +28,7 @@ GitHub runs the same checks for every pull request. They cannot test playback, b
 - Never say that something works on a TV unless it was measured there or a person confirmed it.
 - The TV may hold someone's real library. Ask before you change subscriptions, playlists, history or settings there.
 - Test playback for longer than three minutes, because some streams stop after about one.
-- Before a release, go through [docs/tv-checklist.md](docs/tv-checklist.md).
+- Release: set the version in `app/appinfo.json`, `service/package.json` and `CHANGELOG.md`, and push the branch `release/<version>`. GitHub then puts the package into a draft. Go through [docs/tv-checklist.md](docs/tv-checklist.md) with it. A person publishes it, after the branch is merged.
 
 ## Rules
 

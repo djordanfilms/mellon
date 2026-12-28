@@ -1,0 +1,55 @@
+# Builds the package for a new version and puts it into a draft release.
+# Push a branch called release/<version> to start it. Drafts are visible only
+# to people who can write to this repository, and publishing stays a manual step.
+name: Release
+
+on:
+  push:
+    branches: ['release/*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check that the branch, the app and the changelog name the same version
+        run: |
+          version="${GITHUB_REF_NAME#release/}"
+          test "$(jq -r .version app/appinfo.json)" = "$version"
+          test "$(jq -r .version service/package.json)" = "$version"
+          awk -v heading="## $version" '$0 == heading { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > notes.md
+          grep -q . notes.md
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run upstream:install
+      - run: npm run app:package
+      - run: npm test
+      - name: Put the package into a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          package="dist/io.github.djordanfilms.mellon_${VERSION}_all.ipk"
+          printf '\n[How to install it](https://github.com/%s#install)\n' "$GITHUB_REPOSITORY" >> notes.md
+          draft="$(gh release list --json tagName,isDraft --jq ".[] | select(.tagName == \"v$VERSION\") | .isDraft")"
+          case "$draft" in
+            '') gh release create "v$VERSION" "$package" --draft --prerelease --target main --title "mellon $VERSION" --notes-file notes.md ;;
+            true) gh release upload "v$VERSION" "$package" --clobber && gh release edit "v$VERSION" --notes-file notes.md ;;
+            *) echo "v$VERSION is already published"; exit 1 ;;
+          esac
